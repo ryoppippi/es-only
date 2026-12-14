@@ -19,7 +19,6 @@ The core architecture is based on **conditional exports** in `package.json`:
 - `package.json` - Defines conditional exports for each environment
 - `src/empty.js` - Empty module that does nothing (used in target environments)
 - `src/*.error.js` - Error-throwing modules for wrong environment usage
-- `tsconfig.json` - TypeScript configuration using latest ESNext features
 
 ## Development Commands
 
@@ -33,11 +32,8 @@ bun install
 bun run lint              # Check code style
 bun run format            # Fix linting issues automatically
 
-# Type checking
-bun run typecheck         # Uses tsgo --noEmit
-
 # Release workflow
-bun run release           # Runs lint + typecheck + bumpp for version bumping
+bun run release           # Runs lint + bumpp for version bumping
 ```
 
 ## Git Workflow
@@ -48,11 +44,7 @@ bun run release           # Runs lint + typecheck + bumpp for version bumping
 
 ## Testing Strategy
 
-There are currently no automated tests. Testing is done by:
-
-1. Importing modules in different JavaScript runtimes
-2. Verifying correct behavior (empty import vs error throwing)
-3. Manual verification across Browser/Bun/Deno/Node.js environments
+There are currently no automated tests. A change is verified by importing the affected entry in the relevant runtimes (Browser/Bun/Deno/Node.js) and confirming it is empty in the target environment and throws elsewhere.
 
 ## Important Patterns
 
